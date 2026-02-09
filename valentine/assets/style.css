@@ -1,0 +1,143 @@
+body {
+margin: 0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(270deg, #ff005d, #ff7eb3, #ffc3a0);
+background-size: 600% 600%;
+animation: gradient 18s ease infinite;
+}
+
+
+@keyframes gradient {
+0% {background-position: 0% 50%;}
+50% {background-position: 100% 50%;}
+100% {background-position: 0% 50%;}
+}
+
+header { text-align: center; padding: 60px; color: white; }
+
+
+.calendar {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(90px,1fr));
+gap: 25px;
+max-width: 700px;
+margin: auto;
+}
+
+
+.day {
+background: white;
+padding: 30px;
+border-radius: 25px;
+text-align: center;
+font-size: 1.5em;
+text-decoration: none;
+color: #ff005d;
+box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+
+.day.locked { opacity: 0.3; pointer-events: none; }
+
+
+.content {
+max-width: 900px;
+margin: 60px auto;
+background: rgba(255,255,255,0.95);
+padding: 50px;
+border-radius: 40px;
+}
+
+.section { margin: 40px 0; }
+
+
+button {
+background: linear-gradient(135deg, #ff005d, #ff7eb3);
+border: none;
+color: white;
+padding: 15px 35px;
+border-radius: 40px;
+font-size: 1em;
+}
+
+
+.heart {
+position: fixed;
+bottom: -20px;
+animation: float 7s linear infinite;
+}
+
+
+@keyframes float {
+to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+
+body {
+margin: 0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(270deg, #ff005d, #ff7eb3, #ffc3a0, #ff005d);
+background-size: 600% 600%;
+animation: gradient 18s ease infinite;
+}
+
+
+@keyframes gradient {
+0% {background-position: 0% 50%;}
+50% {background-position: 100% 50%;}
+100% {background-position: 0% 50%;}
+}
+
+
+.heart {
+position: fixed;
+bottom: -20px;
+animation: float 7s linear infinite;
+cursor: pointer;
+}
+
+
+@keyframes float {
+to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+
+#hintBox {
+background: rgba(255,240,250,0.9);
+border-radius: 25px;
+padding: 20px;
+margin-top: 30px;
+display: none;
+font-size: 1.1em;
+}
+
+.day-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+.vertical {
+  object-fit: contain;
+  max-height: 85vh;
+}
+
+
+
+.day-btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #ff5fa2, #ff8ccf);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.day-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}

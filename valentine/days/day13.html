@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>February 13 🎶</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin: 50px 20px;
+  /* Fondo rosado consistente con otros días */
+  background: linear-gradient(135deg, #ffe0f0, #ffb6d9);
+}
+
+h2 {
+  color: #fff;
+  text-shadow: 2px 2px 4px #aa4f6b;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px #aa4f6b;
+}
+
+.day-btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ff5fa2, #ff8ccf);
+  transition: transform 0.2s;
+}
+
+.day-btn:hover {
+  transform: scale(1.1);
+}
+
+.day-video {
+  max-width: 100%;
+  height: 315px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="content">
+  <h2>February 13 🎶</h2>
+  <p>This song hides something…</p>
+
+  <!-- Video de YouTube -->
+  <iframe class="day-video" width="560" height="315"
+    src="https://www.youtube.com/embed/3hiYJIyDoBI?si=ybgfDQhJXFKbiLhz"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Botón para revelar palabra -->
+  <button class="day-btn" id="revealBtn" data-word="SOUL">Reveal the clue</button>
+</div>
+
+<script>
+  // Función para guardar palabra secreta
+  function saveClue(word) {
+    let clues = JSON.parse(localStorage.getItem("clues")) || [];
+    if (!clues.includes(word)) {
+      clues.push(word);
+      localStorage.setItem("clues", JSON.stringify(clues));
+      alert(`✨ You discovered a word: ${word}`);
+    } else {
+      alert(`✨ You already have the word: ${word}`);
+    }
+  }
+
+  // Botón para guardar palabra
+  const btn = document.getElementById("revealBtn");
+  btn.addEventListener("click", () => {
+    const word = btn.dataset.word;
+    saveClue(word);
+  });
+</script>
+
+</body>
+</html>

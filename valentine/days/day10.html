@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>February 10 💖</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  /* Fondo romántico degradado */
+  background: linear-gradient(135deg, #ff9ec2, #ffc2e2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  color: #fff;
+  text-shadow: 2px 2px 4px #aa4f6b;
+}
+
+p {
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 40px;
+  text-shadow: 1px 1px 3px #aa4f6b;
+}
+
+.valentine-btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, font-size 0.2s;
+  margin: 10px;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff5fa2, #ff8ccf);
+}
+
+.no-btn {
+  background: linear-gradient(135deg, #ff8c5f, #ffb18c);
+}
+</style>
+</head>
+<body>
+
+<h2>February 10 💖</h2>
+<p>Do you want to be my Valentine?</p>
+
+<!-- Botones -->
+<button class="valentine-btn yes-btn" id="yesBtn">Yes</button>
+<button class="valentine-btn no-btn" id="noBtn">No</button>
+
+<script>
+  // ---- FUNCION PARA GUARDAR LA PALABRA ----
+  function saveClue(word) {
+    let clues = JSON.parse(localStorage.getItem("clues")) || [];
+    if (!clues.includes(word)) {
+      clues.push(word);
+      localStorage.setItem("clues", JSON.stringify(clues));
+      alert(`✨ You discovered a word: ${word}`);
+    } else {
+      alert(`✨ You already have the word: ${word}`);
+    }
+  }
+
+  // ---- BOTÓN YES CRECE ----
+  const yesBtn = document.getElementById("yesBtn");
+  let yesSize = 1; // escala inicial
+  yesBtn.addEventListener("click", () => {
+    yesSize += 0.1; // cada click hace crecer el botón
+    yesBtn.style.transform = `scale(${yesSize})`;
+    saveClue("ALWAYS"); // guarda la palabra secreta
+  });
+
+  // ---- BOTÓN NO normal ----
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("click", () => {
+    alert("😏 Try pressing YES instead!");
+  });
+</script>
+
+</body>
+</html>

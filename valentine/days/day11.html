@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>February 11 🤍</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin: 50px 20px;
+  background: linear-gradient(135deg, #ffe0f0, #ffb6d9);
+}
+
+h2 {
+  color: #fff;
+  text-shadow: 2px 2px 4px #aa4f6b;
+}
+
+p {
+  color: #fff;
+  font-size: 20px;
+  text-shadow: 1px 1px 3px #aa4f6b;
+}
+
+.day-btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.2s;
+}
+
+.always-btn {
+  background: linear-gradient(135deg, #ff5fa2, #ff8ccf);
+}
+
+.forever-btn {
+  background: linear-gradient(135deg, #ff8c5f, #ffb18c);
+}
+
+#day11Message {
+  margin-top: 30px;
+  font-size: 20px;
+  color: #aa4f6b;
+  border: 2px solid #ff8ccf;
+  border-radius: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  display: none; /* oculto inicialmente */
+}
+
+#day11Message .day-btn {
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="../assets/audio/audioO.mp3" type="audio/mpeg">
+</audio>
+
+<div class="content">
+  <h2>February 11 🤍</h2>
+  <p>Some things don’t need a choice. They’re simply meant to be.</p>
+
+  <!-- Botones principales -->
+  <button class="day-btn always-btn">Always</button>
+  <button class="day-btn forever-btn">Forever</button>
+
+  <!-- Cuadro blanco con mensaje y botón extra dentro -->
+  <div id="day11Message">
+    No matter what you choose…<br>
+    it’s always us.
+    <br>
+    <button id="day11FinalBtn" class="day-btn" data-word="US">✨ Collect Word</button>
+  </div>
+</div>
+
+<script>
+  // Audio de fondo
+  const music = document.getElementById("bgMusic");
+  document.addEventListener("click", () => {
+    if (music && music.paused) music.play();
+  }, { once: true });
+
+  // Función para guardar palabra secreta
+  function saveClue(word) {
+    let clues = JSON.parse(localStorage.getItem("clues")) || [];
+    if (!clues.includes(word)) {
+      clues.push(word);
+      localStorage.setItem("clues", JSON.stringify(clues));
+      alert(`✨ You discovered a word: ${word}`);
+    } else {
+      alert(`✨ You already have the word: ${word}`);
+    }
+  }
+
+  // Selección de elementos
+  const alwaysBtn = document.querySelector(".always-btn");
+  const foreverBtn = document.querySelector(".forever-btn");
+  const message = document.getElementById("day11Message");
+  const finalBtn = document.getElementById("day11FinalBtn");
+
+  // Mostrar mensaje y botón al presionar cualquiera de los dos
+  function handleChoice() {
+    message.style.display = "block";
+  }
+
+  alwaysBtn.addEventListener("click", handleChoice);
+  foreverBtn.addEventListener("click", handleChoice);
+
+  // Botón extra guarda palabra
+  finalBtn.addEventListener("click", () => {
+    const word = finalBtn.dataset.word;
+    saveClue(word);
+  });
+</script>
+
+</body>
+</html>
